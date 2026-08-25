@@ -1,166 +1,164 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 function App() {
   const [activeStage, setActiveStage] = React.useState(4);
-
-  const stages = [
-    {
-      num: 4,
-      key: "Stage 04",
-      title: "Evolutionary Continuity",
-      subtitle: "The Legacy Lock — Where We Start",
-      intro: "We begin here. Before anything else, we define exactly what \"done\" looks like for your legacy.",
-      failure: "Forced sale, family feud, or the business dies with you.",
-      triumph: "Signed Equity Partnership. A self-perpetuating institution.",
-      color: "#FF6B21",
+  const stages = [{
+    num: 4,
+    key: "Stage 04",
+    title: "Evolutionary Continuity",
+    subtitle: "The Legacy Lock — Where We Start",
+    intro: "We begin here. Before anything else, we define exactly what \"done\" looks like for your legacy.",
+    failure: "Forced sale, family feud, or the business dies with you.",
+    triumph: "Signed Equity Partnership. A self-perpetuating institution.",
+    color: "#FF6B21"
+  }, {
+    num: 3,
+    key: "Stage 03",
+    title: "Operational Cadence",
+    subtitle: "The Structural Layer — What Must Exist Just Before",
+    intro: "To reach that legacy, the business must run without you in the room every day.",
+    failure: "Founder entrapment. Every decision needs your signature.",
+    triumph: "A system-reliant engine running on Harnish's 4 Decisions.",
+    color: "#1D2C40"
+  }, {
+    num: 2,
+    key: "Stage 02",
+    title: "Human Capability",
+    subtitle: "The People Layer — What Must Exist Before That",
+    intro: "That structure only works with the right people, aligned and empowered to own it.",
+    failure: "Silos, turf wars, and talent misaligned to critical seats.",
+    triumph: "A high-trust bench that thinks and acts like owners.",
+    color: "#4C6B87"
+  }, {
+    num: 1,
+    key: "Stage 01",
+    title: "Relational Integrity",
+    subtitle: "The Trust Foundation — Where It All Begins",
+    intro: "And that starts with you: your clarity, your values, your integrity as the founder.",
+    failure: "Isolation, burnout, vision drift, unresolved bottlenecks.",
+    triumph: "Total clarity, alignment, and peace of mind as the leader.",
+    color: "#BED6E2"
+  }];
+  return /*#__PURE__*/_jsxs("div", {
+    className: "min-h-screen bg-stone-100 py-16 px-4",
+    style: {
+      fontFamily: "'Inter', sans-serif"
     },
-    {
-      num: 3,
-      key: "Stage 03",
-      title: "Operational Cadence",
-      subtitle: "The Structural Layer — What Must Exist Just Before",
-      intro: "To reach that legacy, the business must run without you in the room every day.",
-      failure: "Founder entrapment. Every decision needs your signature.",
-      triumph: "A system-reliant engine running on Harnish's 4 Decisions.",
-      color: "#1D2C40",
-    },
-    {
-      num: 2,
-      key: "Stage 02",
-      title: "Human Capability",
-      subtitle: "The People Layer — What Must Exist Before That",
-      intro: "That structure only works with the right people, aligned and empowered to own it.",
-      failure: "Silos, turf wars, and talent misaligned to critical seats.",
-      triumph: "A high-trust bench that thinks and acts like owners.",
-      color: "#4C6B87",
-    },
-    {
-      num: 1,
-      key: "Stage 01",
-      title: "Relational Integrity",
-      subtitle: "The Trust Foundation — Where It All Begins",
-      intro: "And that starts with you: your clarity, your values, your integrity as the founder.",
-      failure: "Isolation, burnout, vision drift, unresolved bottlenecks.",
-      triumph: "Total clarity, alignment, and peace of mind as the leader.",
-      color: "#BED6E2",
-    },
-  ];
-
-  return (
-    <div className="min-h-screen bg-stone-100 py-16 px-4" style={{ fontFamily: "'Inter', sans-serif" }}>
-      <div className="max-w-3xl mx-auto text-center mb-14">
-        <div className="inline-block bg-orange-100 text-orange-600 text-xs font-bold tracking-widest uppercase px-4 py-2 rounded-full mb-4">
-          The Keystone Roadmap
-        </div>
-        <h1
-          className="text-4xl md:text-5xl font-bold uppercase text-slate-900 mb-4"
-          style={{ fontFamily: "'Roboto Condensed', sans-serif" }}
-        >
-          We Start With The End In Mind
-        </h1>
-        <p className="text-slate-600 text-lg max-w-xl mx-auto">
-          Most plans build forward and hope for a good ending. We work backward —
-          starting at your legacy, then engineering everything that must be true
-          just before it, step by step, down to day one.
-        </p>
-      </div>
-
-      <div className="max-w-2xl mx-auto relative">
-        {/* Vertical line */}
-        <div
-          className="absolute left-6 md:left-10 top-4 bottom-4 w-1 rounded-full"
-          style={{ background: "linear-gradient(to bottom, #FF6B21, #1D2C40, #4C6B87, #BED6E2)" }}
-        ></div>
-
-        {stages.map((stage, idx) => (
-          <div key={stage.num} className="relative mb-6">
-            <div
-              className={`flex items-start gap-5 md:gap-8 cursor-pointer group`}
-              onClick={() => setActiveStage(activeStage === stage.num ? null : stage.num)}
-            >
-              {/* Node */}
-              <div className="relative z-10 flex-shrink-0">
-                <div
-                  className="w-12 h-12 md:w-20 md:h-20 rounded-full flex items-center justify-center border-4 border-stone-100 shadow-md transition-transform group-hover:scale-105"
-                  style={{ backgroundColor: stage.color }}
-                >
-                  <span
-                    className="text-white font-bold text-lg md:text-2xl"
-                    style={{ fontFamily: "'Roboto Condensed', sans-serif" }}
-                  >
-                    {stage.num}
-                  </span>
-                </div>
-              </div>
-
-              {/* Content Card */}
-              <div className="flex-1 bg-white rounded-xl shadow-sm border border-stone-200 p-5 md:p-6 transition-all group-hover:shadow-md">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <div>
-                    <div
-                      className="text-xs font-bold uppercase tracking-widest mb-1"
-                      style={{ color: stage.color }}
-                    >
-                      {stage.key} {idx === 0 && "• We talk end results first"}
-                    </div>
-                    <h3
-                      className="text-xl md:text-2xl font-bold text-slate-900 uppercase"
-                      style={{ fontFamily: "'Roboto Condensed', sans-serif" }}
-                    >
-                      {stage.title}
-                    </h3>
-                    <div className="text-sm text-slate-500 italic">{stage.subtitle}</div>
-                  </div>
-                  <div className="text-slate-400 text-xl">
-                    {activeStage === stage.num ? "▲" : "▼"}
-                  </div>
-                </div>
-
-                <p className="text-slate-700 mt-3 text-sm md:text-base">{stage.intro}</p>
-
-                {activeStage === stage.num && (
-                  <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="bg-red-50 border-l-4 border-red-400 rounded p-3">
-                      <div className="text-red-500 font-bold text-xs uppercase mb-1">
-                        ✕ Failure to Avoid
-                      </div>
-                      <div className="text-red-800 text-sm">{stage.failure}</div>
-                    </div>
-                    <div className="bg-emerald-50 border-l-4 border-emerald-500 rounded p-3">
-                      <div className="text-emerald-600 font-bold text-xs uppercase mb-1">
-                        ✓ Transgenerational Triumph
-                      </div>
-                      <div className="text-emerald-800 text-sm">{stage.triumph}</div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {idx < stages.length - 1 && (
-              <div className="ml-16 md:ml-24 mt-2 mb-2 text-xs font-bold uppercase tracking-wide text-slate-400">
-                ↓ what must be true just before this
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      <div className="max-w-2xl mx-auto mt-12 text-center">
-        <div className="bg-slate-900 rounded-xl p-8">
-          <h3
-            className="text-white text-2xl font-bold uppercase mb-2"
-            style={{ fontFamily: "'Roboto Condensed', sans-serif" }}
-          >
-            Begin at Stage 01
-          </h3>
-          <p className="text-blue-200 mb-5 text-sm md:text-base">
-            Every legacy is built backward from the end, but lived forward from day one.
-            Let's find out where your business stands.
-          </p>
-          <button className="bg-orange-500 hover:bg-orange-600 text-white font-bold uppercase tracking-wide px-6 py-3 rounded-md transition">
-            Schedule Your Continuity Diagnostic
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+    children: [/*#__PURE__*/_jsxs("div", {
+      className: "max-w-3xl mx-auto text-center mb-14",
+      children: [/*#__PURE__*/_jsx("div", {
+        className: "inline-block bg-orange-100 text-orange-600 text-xs font-bold tracking-widest uppercase px-4 py-2 rounded-full mb-4",
+        children: "The Keystone Roadmap"
+      }), /*#__PURE__*/_jsx("h1", {
+        className: "text-4xl md:text-5xl font-bold uppercase text-slate-900 mb-4",
+        style: {
+          fontFamily: "'Roboto Condensed', sans-serif"
+        },
+        children: "We Start With The End In Mind"
+      }), /*#__PURE__*/_jsx("p", {
+        className: "text-slate-600 text-lg max-w-xl mx-auto",
+        children: "Most plans build forward and hope for a good ending. We work backward — starting at your legacy, then engineering everything that must be true just before it, step by step, down to day one."
+      })]
+    }), /*#__PURE__*/_jsxs("div", {
+      className: "max-w-2xl mx-auto relative",
+      children: [/*#__PURE__*/_jsx("div", {
+        className: "absolute left-6 md:left-10 top-4 bottom-4 w-1 rounded-full",
+        style: {
+          background: "linear-gradient(to bottom, #FF6B21, #1D2C40, #4C6B87, #BED6E2)"
+        }
+      }), stages.map((stage, idx) => /*#__PURE__*/_jsxs("div", {
+        className: "relative mb-6",
+        children: [/*#__PURE__*/_jsxs("div", {
+          className: `flex items-start gap-5 md:gap-8 cursor-pointer group`,
+          onClick: () => setActiveStage(activeStage === stage.num ? null : stage.num),
+          children: [/*#__PURE__*/_jsx("div", {
+            className: "relative z-10 flex-shrink-0",
+            children: /*#__PURE__*/_jsx("div", {
+              className: "w-12 h-12 md:w-20 md:h-20 rounded-full flex items-center justify-center border-4 border-stone-100 shadow-md transition-transform group-hover:scale-105",
+              style: {
+                backgroundColor: stage.color
+              },
+              children: /*#__PURE__*/_jsx("span", {
+                className: "text-white font-bold text-lg md:text-2xl",
+                style: {
+                  fontFamily: "'Roboto Condensed', sans-serif"
+                },
+                children: stage.num
+              })
+            })
+          }), /*#__PURE__*/_jsxs("div", {
+            className: "flex-1 bg-white rounded-xl shadow-sm border border-stone-200 p-5 md:p-6 transition-all group-hover:shadow-md",
+            children: [/*#__PURE__*/_jsxs("div", {
+              className: "flex items-center justify-between flex-wrap gap-2",
+              children: [/*#__PURE__*/_jsxs("div", {
+                children: [/*#__PURE__*/_jsxs("div", {
+                  className: "text-xs font-bold uppercase tracking-widest mb-1",
+                  style: {
+                    color: stage.color
+                  },
+                  children: [stage.key, " ", idx === 0 && "• We talk end results first"]
+                }), /*#__PURE__*/_jsx("h3", {
+                  className: "text-xl md:text-2xl font-bold text-slate-900 uppercase",
+                  style: {
+                    fontFamily: "'Roboto Condensed', sans-serif"
+                  },
+                  children: stage.title
+                }), /*#__PURE__*/_jsx("div", {
+                  className: "text-sm text-slate-500 italic",
+                  children: stage.subtitle
+                })]
+              }), /*#__PURE__*/_jsx("div", {
+                className: "text-slate-400 text-xl",
+                children: activeStage === stage.num ? "▲" : "▼"
+              })]
+            }), /*#__PURE__*/_jsx("p", {
+              className: "text-slate-700 mt-3 text-sm md:text-base",
+              children: stage.intro
+            }), activeStage === stage.num && /*#__PURE__*/_jsxs("div", {
+              className: "mt-4 grid grid-cols-1 md:grid-cols-2 gap-3",
+              children: [/*#__PURE__*/_jsxs("div", {
+                className: "bg-red-50 border-l-4 border-red-400 rounded p-3",
+                children: [/*#__PURE__*/_jsx("div", {
+                  className: "text-red-500 font-bold text-xs uppercase mb-1",
+                  children: "✕ Failure to Avoid"
+                }), /*#__PURE__*/_jsx("div", {
+                  className: "text-red-800 text-sm",
+                  children: stage.failure
+                })]
+              }), /*#__PURE__*/_jsxs("div", {
+                className: "bg-emerald-50 border-l-4 border-emerald-500 rounded p-3",
+                children: [/*#__PURE__*/_jsx("div", {
+                  className: "text-emerald-600 font-bold text-xs uppercase mb-1",
+                  children: "✓ Transgenerational Triumph"
+                }), /*#__PURE__*/_jsx("div", {
+                  className: "text-emerald-800 text-sm",
+                  children: stage.triumph
+                })]
+              })]
+            })]
+          })]
+        }), idx < stages.length - 1 && /*#__PURE__*/_jsx("div", {
+          className: "ml-16 md:ml-24 mt-2 mb-2 text-xs font-bold uppercase tracking-wide text-slate-400",
+          children: "↓ what must be true just before this"
+        })]
+      }, stage.num))]
+    }), /*#__PURE__*/_jsx("div", {
+      className: "max-w-2xl mx-auto mt-12 text-center",
+      children: /*#__PURE__*/_jsxs("div", {
+        className: "bg-slate-900 rounded-xl p-8",
+        children: [/*#__PURE__*/_jsx("h3", {
+          className: "text-white text-2xl font-bold uppercase mb-2",
+          style: {
+            fontFamily: "'Roboto Condensed', sans-serif"
+          },
+          children: "Begin at Stage 01"
+        }), /*#__PURE__*/_jsx("p", {
+          className: "text-blue-200 mb-5 text-sm md:text-base",
+          children: "Every legacy is built backward from the end, but lived forward from day one. Let's find out where your business stands."
+        }), /*#__PURE__*/_jsx("button", {
+          className: "bg-orange-500 hover:bg-orange-600 text-white font-bold uppercase tracking-wide px-6 py-3 rounded-md transition",
+          children: "Schedule Your Continuity Diagnostic"
+        })]
+      })
+    })]
+  });
 }
